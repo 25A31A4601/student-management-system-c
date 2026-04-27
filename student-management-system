@@ -1,0 +1,53 @@
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+class Student {
+public:
+    int id;
+    string name;
+    int age;
+    string course;
+
+    void input() {
+        cout << "Enter ID: ";
+        cin >> id;
+        cout << "Enter Name: ";
+        cin.ignore();
+        getline(cin, name);
+        cout << "Enter Age: ";
+        cin >> age;
+        cout << "Enter Course: ";
+        cin >> course;
+    }
+
+    void display() {
+        cout << left << setw(10) << id
+             << setw(20) << name
+             << setw(10) << age
+             << setw(15) << course << endl;
+    }
+};
+
+// Add Student
+void addStudent() {
+    Student s;
+    ofstream file("students.txt", ios::app);
+
+    s.input();
+    file << s.id << "," << s.name << "," << s.age << "," << s.course << endl;
+
+    file.close();
+    cout << "Student Added Successfully!\n";
+}
+
+// View Students
+void viewStudents() {
+    ifstream file("students.txt");
+    Student s;
+    string line;
+
+    cout << left << setw(10) << "ID"
+         << setw(20) << "Name"
+         << setw(10) << "Age
